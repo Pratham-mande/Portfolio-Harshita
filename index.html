@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Harshita Behare | Portfolio</title>
+  
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-color: #0f172a; /* Deep Dark Blue */
+      --card-bg: rgba(30, 41, 59, 0.7);
+      --accent-color: #38bdf8; /* Sky Blue */
+      --text-main: #f8fafc;
+      --text-dim: #94a3b8;
+      --glass-border: rgba(255, 255, 255, 0.1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    /* Glow Background Effect */
+    body::before {
+      content: "";
+      position: fixed;
+      top: -10%;
+      left: -10%;
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.15) 0%, transparent 70%);
+      z-index: -1;
+    }
+
+    /* Navigation */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      padding: 20px 10%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(15, 23, 42, 0.8);
+      backdrop-filter: blur(10px);
+      z-index: 1000;
+      border-bottom: 1px solid var(--glass-border);
+    }
+
+    .logo { font-weight: 800; font-size: 1.5rem; letter-spacing: -1px; }
+    .logo span { color: var(--accent-color); }
+    
+    .nav-links a {
+      color: var(--text-dim);
+      text-decoration: none;
+      margin-left: 30px;
+      font-size: 0.9rem;
+      transition: 0.3s;
+    }
+    .nav-links a:hover { color: var(--accent-color); }
+
+    /* Hero Section */
+    .hero {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 0 20px;
+    }
+
+    .hero h1 {
+      font-size: clamp(3rem, 10vw, 5rem);
+      font-weight: 800;
+      background: linear-gradient(to right, #fff, var(--accent-color));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 10px;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      color: var(--text-dim);
+      max-width: 600px;
+    }
+
+    .btn {
+      margin-top: 30px;
+      padding: 12px 35px;
+      background: var(--accent-color);
+      color: var(--bg-color);
+      text-decoration: none;
+      border-radius: 50px;
+      font-weight: 600;
+      transition: 0.3s;
+      box-shadow: 0 10px 20px rgba(56, 189, 248, 0.2);
+    }
+    .btn:hover { transform: translateY(-3px); box-shadow: 0 15px 30px rgba(56, 189, 248, 0.4); }
+
+    /* Sections Shared Styling */
+    section { padding: 100px 10%; }
+    h2 { font-size: 2.5rem; margin-bottom: 50px; text-align: center; }
+
+    /* Skills Glass Cards */
+    .skills-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 20px;
+    }
+
+    .skill-card {
+      background: var(--card-bg);
+      border: 1px solid var(--glass-border);
+      padding: 30px;
+      border-radius: 20px;
+      text-align: center;
+      transition: 0.3s;
+    }
+    .skill-card:hover { border-color: var(--accent-color); background: rgba(56, 189, 248, 0.05); }
+
+    /* Project Cards */
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 30px;
+    }
+
+    .project-card {
+      background: var(--card-bg);
+      border-radius: 24px;
+      overflow: hidden;
+      border: 1px solid var(--glass-border);
+      transition: 0.4s;
+    }
+
+    .project-card:hover { transform: scale(1.02); border-color: var(--accent-color); }
+    
+    .project-img {
+      width: 100%;
+      height: 200px;
+      background: linear-gradient(45deg, #1e293b, #334155);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      color: var(--accent-color);
+    }
+
+    .project-info { padding: 25px; }
+    .project-info h3 { margin-bottom: 10px; }
+    .project-info p { color: var(--text-dim); font-size: 0.9rem; margin-bottom: 20px; }
+
+    /* Contact Form */
+    .contact-box {
+      max-width: 700px;
+      margin: 0 auto;
+      background: var(--card-bg);
+      padding: 40px;
+      border-radius: 30px;
+      border: 1px solid var(--glass-border);
+    }
+
+    input, textarea {
+      width: 100%;
+      background: rgba(15, 23, 42, 0.5);
+      border: 1px solid var(--glass-border);
+      padding: 15px;
+      border-radius: 12px;
+      color: white;
+      margin-bottom: 20px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 50px;
+      border-top: 1px solid var(--glass-border);
+      color: var(--text-dim);
+      font-size: 0.8rem;
+    }
+
+    /* Mobile Responsive */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .hero h1 { font-size: 3rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="logo">HB<span>.</span></div>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <h1 data-aos="zoom-in">Harshita Behare</h1>
+    <p data-aos="fade-up" data-aos-delay="200">Crafting digital experiences through clean code and modern design.</p>
+    <a href="#projects" class="btn" data-aos="fade-up" data-aos-delay="400">View My Work</a>
+  </section>
+
+  <section id="skills">
+    <h2 data-aos="fade-up">My Expertise</h2>
+    <div class="skills-container">
+      <div class="skill-card" data-aos="fade-up"><h3>HTML5</h3></div>
+      <div class="skill-card" data-aos="fade-up" data-aos-delay="100"><h3>CSS3</h3></div>
+      <div class="skill-card" data-aos="fade-up" data-aos-delay="200"><h3>JavaScript</h3></div>
+      <div class="skill-card" data-aos="fade-up" data-aos-delay="300"><h3>React</h3></div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <h2 data-aos="fade-up">Recent Projects</h2>
+    <div class="project-grid">
+      <div class="project-card" data-aos="fade-up">
+        <div class="project-img">Calculator UI</div>
+        <div class="project-info">
+          <h3>Precision Calc</h3>
+          <p>A minimalist glassmorphism calculator with advanced logic.</p>
+          <a href="#" class="btn" style="padding: 8px 20px; font-size: 0.8rem;">Explore</a>
+        </div>
+      </div>
+
+      <div class="project-card" data-aos="fade-up" data-aos-delay="100">
+        <div class="project-img">Weather App</div>
+        <div class="project-info">
+          <h3>SkyCast Pro</h3>
+          <p>Real-time weather data visualization with dynamic backgrounds.</p>
+          <a href="#" class="btn" style="padding: 8px 20px; font-size: 0.8rem;">Explore</a>
+        </div>
+      </div>
+
+      <div class="project-card" data-aos="fade-up" data-aos-delay="200">
+        <div class="project-img">Portfolio UI</div>
+        <div class="project-info">
+          <h3>Digital Garden</h3>
+          <p>Personal brand website with smooth animations and dark theme.</p>
+          <a href="#" class="btn" style="padding: 8px 20px; font-size: 0.8rem;">Explore</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2 data-aos="fade-up">Let's Work Together</h2>
+    <div class="contact-box" data-aos="zoom-in">
+      <form>
+        <input type="text" placeholder="Your Name" required>
+        <input type="email" placeholder="Your Email" required>
+        <textarea rows="5" placeholder="Tell me about your project..."></textarea>
+        <button type="submit" class="btn" style="width: 100%; border: none; cursor: pointer;">Send Message</button>
+      </form>
+      <div style="margin-top: 30px; text-align: center; color: var(--text-dim);">
+        <p>harshitabehare61@gmail.com</p>
+        <p>+91 92262 89108</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 Harshita Behare. Designed with passion.</p>
+  </footer>
+
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+  <script>
+    AOS.init({
+      duration: 1000,
+      once: true,
+      offset: 100
+    });
+  </script>
+</body>
+</html>
